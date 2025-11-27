@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="/favicon.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="JianZhi`s Website">
+    <meta name="keywords" content="JianZhi, Website, Blog, Portfolio">
+    <title>JianZhi`s Website</title>
+    <script>
+      // 在页面加载前立即应用主题，避免闪烁
+      (function() {
+        const THEME_STORAGE_KEY = 'theme';
+        const DEFAULT_THEME = 'system';
+
+        function isValidTheme(theme) {
+          return ['light', 'dark', 'system'].includes(theme);
+        }
+
+        function isSystemDark() {
+          return window.matchMedia('(prefers-color-scheme: dark)').matches;
+        }
+
+        function applyTheme(theme) {
+          const htmlElement = document.documentElement;
+          const isDark = theme === 'dark' || (theme === 'system' && isSystemDark());
+
+          // 强制移除所有可能的 dark 相关 class
+          htmlElement.classList.remove('dark');
+
+          // 设置 color-scheme
+          htmlElement.style.setProperty('color-scheme', isDark ? 'dark' : 'light');
+
+          // Tailwind CSS 4.x 使用 class 模式
+          if (isDark) {
+            htmlElement.classList.add('dark');
+            console.log(`Initial theme applied: ${theme} -> dark mode enabled`);
+          } else {
+            console.log(`Initial theme applied: ${theme} -> light mode enabled`);
+          }
+        }
+
+        // 获取保存的主题
+        const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+        const theme = savedTheme && isValidTheme(savedTheme) ? savedTheme : DEFAULT_THEME;
+
+        console.log(`Initializing theme from localStorage: ${savedTheme} -> ${theme}`);
+
+        // 立即应用主题
+        applyTheme(theme);
+
+        // 暴露到全局以便调试
+        window.__theme_debug = {
+          currentTheme: theme,
+          savedTheme: savedTheme,
+          isSystemDark: isSystemDark(),
+          htmlClasses: document.documentElement.className
+        };
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,197 @@
+/**
+ * Tailwind CSS 4.x 配置说明
+ * 
+ * @import 'tailwindcss' 已经包含了以下内容：
+ * - @tailwind base (基础样式)
+ * - @tailwind components (组件样式)
+ * - @tailwind utilities (工具类)
+ * 
+ * 如果需要添加自定义样式，使用 @layer 指令：
+ * - @layer base: 基础样式层
+ * - @layer components: 组件样式层
+ * - @layer utilities: 工具类层
+ * 
+ * Sass 兼容性：
+ * - Vite 默认支持 Sass/SCSS
+ * - 在 Vue 组件的 <style lang="scss"> 中可以使用 Sass
+ * - 全局样式文件建议使用 CSS（本文件），避免与 Tailwind 4.x 冲突
+ */
+
+@import 'tailwindcss';
+
+/* 示例：添加自定义 base 样式 */
+/* @layer base {
+  body {
+    @apply antialiased;
+  }
+} */
+
+/* 示例：添加自定义 components */
+/* @layer components {
+  .btn-primary {
+    @apply px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600;
+  }
+} */
+
+/* 示例：添加自定义 utilities */
+/* @layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+} */
+
+:root {
+  --transition-fast: 150ms;
+  --transition-base: 300ms;
+  --transition-slow: 500ms;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html,
+  body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family:
+      -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  #app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  /* 浅色主题 - 以白为主 */
+  body {
+    @apply bg-white text-gray-900 transition-colors duration-300;
+  }
+
+  /* 深色主题 - 以黑为主 */
+  html.dark body {
+    @apply bg-gray-900 text-gray-100;
+  }
+
+  /* 确保组件在不同主题下的正确显示 */
+  html.dark .bg-white {
+    @apply bg-gray-800;
+  }
+
+  html.dark .text-gray-900 {
+    @apply text-gray-100;
+  }
+
+  html.dark .text-gray-600 {
+    @apply text-gray-400;
+  }
+
+  html.dark .border-gray-200 {
+    @apply border-gray-700;
+  }
+
+  html.dark .border-gray-300 {
+    @apply border-gray-600;
+  }
+
+  /* a {
+    @apply text-primary-600 dark:text-primary-400 transition-colors;
+  } */
+
+  /* a:hover {
+    @apply text-primary-700 dark:text-primary-300;
+  } */
+
+  /* button {
+    @apply transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500;
+  } */
+
+  /* input,
+  textarea,
+  select {
+    @apply transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500;
+  } */
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+@layer components {
+  .container-responsive {
+    /* @apply max-w-container-3xl mx-auto px-4 w-full; */
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fadeIn var(--transition-base) ease-in-out;
+}
+
+.slide-in {
+  animation: slideIn var(--transition-base) ease-in-out;
+}
